@@ -1,0 +1,88 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "An ecommerce product with affiliate links and sales data.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "discount": { "type": "number" },
+        "imageUrl": { "type": "string" },
+        "category": { "type": "string" },
+        "salesCount": { "type": "integer" },
+        "rating": { "type": "number" },
+        "isFlashDeal": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "affiliateUrl": { "type": "string" },
+        "updatedAt": { "type": "integer" }
+      },
+      "required": ["name", "price", "imageUrl", "category", "affiliateUrl"]
+    },
+    "UserProfile": {
+      "title": "User Profile",
+      "description": "User gamification data and preferences.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "points": { "type": "integer" },
+        "badges": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "favorites": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "lastLogin": { "type": "integer" }
+      },
+      "required": ["uid", "points"]
+    },
+    "Badge": {
+      "title": "Badge",
+      "description": "Earnable badge details.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "iconName": { "type": "string" },
+        "pointsRequired": { "type": "integer" }
+      },
+      "required": ["name", "pointsRequired"]
+    },
+    "LeaderboardEntry": {
+      "title": "Leaderboard Entry",
+      "description": "Snapshot of user points for ranking.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "points": { "type": "integer" }
+      },
+      "required": ["uid", "points"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": "Product",
+      "description": "Collection of all products."
+    },
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User-specific data including scores and badges."
+    },
+    "/badges/{badgeId}": {
+      "schema": "Badge",
+      "description": "List of available badges."
+    },
+    "/leaderboard/{userId}": {
+      "schema": "LeaderboardEntry",
+      "description": "Public points for leaderboard sorting."
+    }
+  }
+}
